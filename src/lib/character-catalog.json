@@ -1,0 +1,72 @@
+[
+  {
+    "id": "doodle-wave",
+    "name": "Si Penyapa",
+    "collection": "doodle",
+    "source": "Character/Aset Character 20.png",
+    "preview": "/character-previews/doodle-wave.png"
+  },
+  {
+    "id": "doodle-curly",
+    "name": "Si Ceria",
+    "collection": "doodle",
+    "source": "Character/Aset Character 21.png",
+    "preview": "/character-previews/doodle-curly.png"
+  },
+  {
+    "id": "doodle-active",
+    "name": "Si Aktif",
+    "collection": "doodle",
+    "source": "Character/Aset Character 211.png",
+    "preview": "/character-previews/doodle-active.png"
+  },
+  {
+    "id": "doodle-glasses",
+    "name": "Si Teliti",
+    "collection": "doodle",
+    "source": "Character/Aset Character 23.png",
+    "preview": "/character-previews/doodle-glasses.png"
+  },
+  {
+    "id": "doodle-calm",
+    "name": "Si Santai",
+    "collection": "doodle",
+    "source": "Character/Aset Character 25.png",
+    "preview": "/character-previews/doodle-calm.png"
+  },
+  {
+    "id": "doodle-runner",
+    "name": "Si Pelari",
+    "collection": "doodle",
+    "source": "Character/Aset Character 27.png",
+    "preview": "/character-previews/doodle-runner.png"
+  },
+  {
+    "id": "doodle-creative",
+    "name": "Si Kreatif",
+    "collection": "doodle",
+    "source": "Character/Aset Character 29.png",
+    "preview": "/character-previews/doodle-creative.png"
+  },
+  {
+    "id": "editorial-thoughtful",
+    "name": "Si Pemikir",
+    "collection": "editorial",
+    "source": "Character/Aset Character 5.png",
+    "preview": "/character-previews/editorial-thoughtful.png"
+  },
+  {
+    "id": "editorial-sunshine",
+    "name": "Si Optimis",
+    "collection": "editorial",
+    "source": "Character/Aset Character 9.png",
+    "preview": "/character-previews/editorial-sunshine.png"
+  },
+  {
+    "id": "editorial-bold",
+    "name": "Si Berani",
+    "collection": "editorial",
+    "source": "Character/Aset Character 4.png",
+    "preview": "/character-previews/editorial-bold.png"
+  }
+]
