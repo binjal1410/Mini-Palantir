@@ -11,6 +11,13 @@ Keep database configuration in `.env.local` using `.env.example` as the template
 The existing Python virtual environment and Gmail OAuth files remain in the project root.
 Never put secrets in `NEXT_PUBLIC_` variables.
 
+## Vercel deployment
+
+Set `DATABASE_URL` in the Vercel project environment variables using the Neon connection string.
+Transaction and workspace API routes query Neon directly and do not require Python on Vercel.
+The Gmail sync route still uses the local Python OAuth ingestor; run `npm run finance:sync` locally
+after new email arrives, and the deployed dashboard will read the updated rows from Neon.
+
 ## Workspace
 
 - Ringkasan: monthly metrics, real spending chart, category distribution, automatic insights, and watcher reactions.

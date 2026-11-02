@@ -1,6 +1,6 @@
 import { isSameOrigin } from "@/lib/request-origin";
 import { readAIConfig, publicAIConfig, generateAI } from "@/lib/ai-server";
-import { runFinanceScript } from "@/lib/finance-server";
+import { readNeonTransactions } from "@/lib/neon";
 import { workspaceCommand } from "@/lib/workspace-server";
 import { categoryTotals, detectRecurring, inMonth, narrative, smartInsights, totals } from "@/lib/finance-model";
 import { enrichTransactions, money, categoryNames } from "@/lib/workspace";
@@ -11,8 +11,8 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     if (typeof body.question !== "string" || !body.question.trim() || body.question.length > 4000) return Response.json({ error: "Tulis pertanyaan hingga 4.000 karakter." }, { status: 400 });
-    const [bridge, workspace, config] = await Promise.all([runFinanceScript("finance_bridge.py"), workspaceCommand({ action: "read" }), readAIConfig()]);
-    const raw = JSON.parse(bridge.stdout).transactions.map((item: Transaction) => ({ ...item, category: inferCategory(item.merchant) }));
+    const [transactions, workspace, config] = await Promise.all([readNeonTransactions(), workspaceCommand({ action: "read" }), readAIConfig()]);
+    const raw = transactions.map((item: Transaction) => ({ ...item, category: inferCategory(item.merchant) }));
     const all = enrichTransactions(raw, workspace);
     const rows = all.filter(item => (!body.start || jakartaDay(item.occurredAt) >= body.start) && (!body.end || jakartaDay(item.occurredAt) <= body.end) && (!body.month || jakartaDay(item.occurredAt).startsWith(body.month)));
     const summary = totals(rows), today = jakartaDay(new Date());
